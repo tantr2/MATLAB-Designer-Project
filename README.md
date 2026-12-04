@@ -4,12 +4,12 @@ MATLAB App Designer group project for **2145218 Scientific Programming**. Due **
 
 ## Current build
 
-The R2026a App Designer source is now in [MATLAB/weight_app.mlapp](MATLAB/weight_app.mlapp), alongside the [loading schematic](MATLAB/C172S_Loading_Stations.png). Keep both files in the same folder. Open the app in App Designer, click **Run**, and start with **Load POH Example**.
+The final layout revision, saved at 15:58 on 4 December 2026 in MATLAB R2026a, is in [MATLAB/weight_app.mlapp](MATLAB/weight_app.mlapp), alongside the [loading schematic](MATLAB/C172S_Loading_Stations.png). Keep both files in the same folder. Open the app in App Designer, click **Run**, and start with **Load POH Example**.
 
 - [Project report](C172S_Weight_and_Balance_Report.pdf) with the user guide, actual app screenshot, and hand-calculation validation.
 - [Development progress](DEVELOPMENT.md) with the build sequence and validation status.
 
-The demonstrated case burns **12 US gal**. Takeoff is **2,550 lb at 44.25 in** and projected landing is **2,478 lb at 44.14 in**, a **0.11 in forward CG shift**.
+This revision aligns and resizes the graph panels and repositions the input controls, loading table and schematic. The calculation callbacks are unchanged. The demonstrated case burns **12 US gal**. Takeoff is **2,550 lb at 44.25 in** and projected landing is **2,478 lb at 44.14 in**, a **0.11 in forward CG shift**.
 
 ## Original app concept
 

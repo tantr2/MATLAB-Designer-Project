@@ -1,6 +1,6 @@
 # Development progress
 
-**Week ending 4 December 2026.** This is a retrospective of the project work available for this update. The repository setup, concept graphic, feature sequence and submitted source are documented on 4 December. The uploaded App Designer file records creation at **14:51** and its last save at **15:55** Bangkok time. Individual stages are listed in implementation order.
+**Week ending 4 December 2026.** This is a retrospective of the project work available for this update. The repository setup, concept graphic, feature sequence and submitted source are documented on 4 December. The uploaded App Designer file records creation at **14:51** and the final layout save at **15:58** Bangkok time. Individual stages are listed in implementation order.
 
 | Stage | What I added and checked |
 | --- | --- |
@@ -12,6 +12,7 @@
 | 6. Fuel burn and landing | I added fuel burned, computed remaining fuel and its moment, and drew the CG path between takeoff and projected landing. I added a separate landing envelope graph. |
 | 7. Loading table and summary plot | I added the payload, zero-fuel, takeoff, fuel and landing data to the table. I gave the envelope plots common axis limits and added the CG-versus-fuel-burn graph. |
 | 8. Documented run | With the POH loading and 12 US gal burned, the app showed 2,550 lb at 44.25 in at takeoff and 2,478 lb at 44.14 in for landing, a 0.11 in forward shift. The report compares those outputs with hand calculations. |
+| 9. Final layout | I aligned and resized the takeoff and landing plot panels, aligned the CG trend plot, and repositioned the controls, loading table and schematic. The App Designer source comparison shows the same calculation callbacks. |
 
 [App source](MATLAB/weight_app.mlapp) · [Loading schematic](MATLAB/C172S_Loading_Stations.png) · [Report and actual app screenshot](C172S_Weight_and_Balance_Report.pdf)
 
