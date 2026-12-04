@@ -4,9 +4,13 @@ MATLAB App Designer group project for **2145218 Scientific Programming**. Due **
 
 ## App concept
 
+> **Concept only.** The diagram, CG graph, and displayed values illustrate the proposed app. The plotted point is a published handbook example. No live MATLAB output is shown.
+
 Show a blueprint-style Cessna 172S NAV III loading diagram alongside an interactive **normal-category takeoff center-of-gravity (CG) chart**. As the user edits a load, update the loading totals and move the plotted CG point. Moving the same bag from Area A to Area B should shift the point aft at the same total weight.
 
-![Cessna 172S concept graphic showing loading stations and the takeoff CG envelope](assets/C172S_Weight_and_Balance.png)
+![Cessna 172S concept mockup showing loading stations and a handbook sample point on the CG envelope](assets/C172S_Weight_and_Balance.png)
+
+*Concept mockup using published handbook data.*
 
 ## First version
 
