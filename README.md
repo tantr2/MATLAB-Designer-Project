@@ -12,14 +12,38 @@ Show a blueprint-style Cessna 172S NAV III loading diagram alongside an interact
 
 *Concept mockup using published handbook data.*
 
-## First version
+## Requirements checklist
 
-- Use one sample aircraft with fixed station arms from the Pilot’s Operating Handbook (POH).
-- Accept front- and rear-seat weights, usable fuel, and weights for baggage areas A and B.
-- Show each item's moment, total takeoff weight, total moment, and CG in inches aft of datum.
-- Plot the normal-category envelope with CG on the horizontal axis and loaded weight on the vertical axis. Show the current loading and identify which limits are exceeded.
-- Include a **Load Example** control. Validate missing or invalid values and check both individual and combined baggage limits.
-- Use the blueprint as the station reference and redraw the CG point in MATLAB when inputs change.
+### MATLAB app
+
+- [ ] Build the app in MATLAB App Designer with a clear layout, labeled controls, and units.
+- [ ] Load the Cessna 172S NAV III sample aircraft's basic empty weight, moment, and station arms from one POH revision.
+- [ ] Add inputs for front-seat and rear-seat weights, usable fuel, and baggage in Areas A and B. Include sensible defaults and a **Load Example** button.
+- [ ] Calculate and display each load's moment, total takeoff weight, total moment, and loaded CG.
+- [ ] Show the aircraft loading schematic and at least one readable plot. For this app, plot takeoff weight against CG with labeled axes, units, a title, and a legend.
+- [ ] Update the CG point when the inputs change and identify which limit is exceeded when the loading falls outside the normal-category envelope.
+- [ ] Reject missing, nonnumeric, or negative inputs and enforce the fuel capacity and individual and combined baggage limits. Show the affected field and the allowed value or range, and block calculations until inputs are valid.
+
+### Testing and hand-calculation validation
+
+- [ ] Reproduce the POH sample takeoff result of **2,550 lb** and approximately **44.24 in aft of datum**. Document the expected result, app result, and any rounding tolerance.
+- [ ] Test a typical load, a point on an envelope boundary, an overweight load, and an aft-CG load.
+- [ ] Test missing or invalid inputs and exceeded baggage limits. Confirm the app shows the appropriate message and keeps running.
+- [ ] Move the same bag from Area A to Area B and verify that total weight stays constant while CG moves aft.
+
+### PDF report
+
+- [ ] Write the **introduction** with the project's purpose and scope.
+- [ ] Explain the **theory** with equations, assumptions, symbols, units, and POH references.
+- [ ] Write a **user guide** showing how to enter a load and interpret the outputs and graph.
+- [ ] Include **validation** comparing actual app outputs against hand calculations.
+- [ ] Write the **conclusion** with results and possible improvements. Include all group members' names.
+
+### Packaging and submission
+
+- [ ] Package the app as one **.mlappinstall** file per group and verify it installs and runs in **MATLAB R2026a**.
+- [ ] Export one final **PDF report** per group and check that both files open.
+- [ ] Submit both files in **MyCourseville by 7 December 2026**.
 
 ## Calculation and verification
 
@@ -28,10 +52,6 @@ For each load, calculate moment as weight times arm. Add the basic empty moment 
 The POH example gives **2,550 lb**, **112,800 lb·in**, and **44.24 in aft of datum** after taxi fuel. Compare app results with the printed example and document any rounding tolerance. Also test an overweight case, an aft-CG case, a boundary point, and invalid baggage inputs.
 
 This is a classroom model based on the POH sample aircraft. Use the aircraft's actual records and approved materials for operational weight and balance.
-
-## Course submission
-
-Submit one MATLAB R2026a-compatible **.mlappinstall** and one **PDF report** per group through MyCourseville. The report should include an introduction, theory and assumptions, a user guide, hand-calculation validation, and a conclusion. Include all group members' names.
 
 ## Reference
 
