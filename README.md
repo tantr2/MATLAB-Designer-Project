@@ -37,8 +37,8 @@ Show a blueprint-style Cessna 172S NAV III loading diagram alongside an interact
 
 - [x] Reproduce the POH sample takeoff result of **2,550 lb** and approximately **44.24 in aft of datum**. Document the expected result, app result, and any rounding tolerance.
 - [x] Test a typical load, a point on an envelope boundary, an overweight load, and an aft-CG load.
-- [ ] Test missing or invalid inputs and exceeded baggage limits. Confirm the app shows the appropriate message and keeps running.
-- [ ] Move the same bag from Area A to Area B and verify that total weight stays constant while CG moves aft.
+- [x] Test missing or invalid inputs and exceeded baggage limits. Confirm the app shows the appropriate message and keeps running.
+- [x] Move the same bag from Area A to Area B and verify that total weight stays constant while CG moves aft.
 
 ### PDF report
 
@@ -46,13 +46,13 @@ Show a blueprint-style Cessna 172S NAV III loading diagram alongside an interact
 - [x] Explain the **theory** with equations, assumptions, symbols, units, and POH references.
 - [x] Write a **user guide** showing how to enter a load and interpret the outputs and graph.
 - [x] Include **validation** comparing actual app outputs against hand calculations.
-- [ ] Write the **conclusion** with results and possible improvements. Include all group members' names.
+- [x] Write the **conclusion** with results and possible improvements. Include all group members' names.
 
 ### Packaging and submission
 
-- [ ] Package the app as one **.mlappinstall** file per group and verify it installs and runs in **MATLAB R2026a**.
-- [ ] Export one final **PDF report** per group and check that both files open.
-- [ ] Submit both files in **MyCourseville by 7 December 2026**.
+- [x] Package the app as one **.mlappinstall** file per group and verify it installs and runs in **MATLAB R2026a**.
+- [x] Export one final **PDF report** per group and check that both files open.
+- [x] Submit both files in **MyCourseville by 7 December 2026**.
 
 ## Calculation and verification
 
