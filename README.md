@@ -146,3 +146,14 @@ The demonstrated run reproduces the hand calculations to the displayed precision
 ## Reference
 
 Cessna Aircraft Company. *Cessna Model 172S NAV III Pilot’s Operating Handbook*, publication 172SPHAUS-05, Sections 2 and 6, Figures 6-3, 6-5 and 6-8. [View handbook](https://edwardsfss.com/wp-content/uploads/2024/01/Cessna-172-Pilot-Operating-Handbook.pdf#page=190)
+
+## Work distribution
+
+The following distribution follows the files and messages recorded in the GitHub history. Dates use Bangkok time.
+
+| Group member | GitHub account | Recorded contributions | Commit evidence |
+| --- | --- | --- | --- |
+| Chiraphon Suphagrum — 6838038221 | `tantr2` | Set up the repository and project concept, added the loading-station visual and requirements checklist, and uploaded the first complete App Designer implementation with the takeoff, landing and fuel-burn graphs, loading table and validation logic. Added the supporting report and development record, revised the app layout, and prepared the README submission guide. Recorded on 4–6 December 2026. | [Concept and visual](https://github.com/tantr2/MATLAB-Designer-Project/commit/cf13e85a1c7407debcbf1cf457ca76c8ac3defc1), [initial app and supporting report](https://github.com/tantr2/MATLAB-Designer-Project/commit/fcc24eb2db06dcc44ad793f317a5cc5844eb065e), [layout revision](https://github.com/tantr2/MATLAB-Designer-Project/commit/738930784c49f4be1d1173ca11fdbbbabafcfb6f), [submission guide](https://github.com/tantr2/MATLAB-Designer-Project/commit/e287dba8a23123ec763446ced2c4f1ab465f92ef) |
+| Bannawat Luechoowong — 6838166921 | `ThamesL` | Revised the app by resizing the loading table and connecting the fuel-burn value-change callback. Prepared and uploaded the group PDF report with both members’ names, theory, user guide, hand-calculation validation and screenshots. Recorded on 5 December 2026. | [Table and fuel-burn callback update](https://github.com/tantr2/MATLAB-Designer-Project/commit/f026ac2b49ddc0366bd1c8aab07c13ad9c7833f9), [group report upload](https://github.com/tantr2/MATLAB-Designer-Project/commit/9ef7d807516fccc4e04c79d8377e5f769bf43bee) |
+
+The app was initially uploaded as a complete `.mlapp` snapshot. Its incremental feature sequence is described in [DEVELOPMENT.md](DEVELOPMENT.md). Commit dates record repository activity; the entries above attribute the documented changes and uploads.
