@@ -1,69 +1,148 @@
-# Cessna 172S Weight & Balance
+# Cessna 172S NAV III Weight & Balance
 
-MATLAB App Designer group project for **2145218 Scientific Programming**. Due **7 December 2026**.
+MATLAB App Designer project for **2145218 Scientific Programming**. Submission deadline **7 December 2026**.
 
-## Current build
+| Group member | Student ID |
+| --- | --- |
+| Bannawat Luechoowong | 6838166921 |
+| Chiraphon Suphagrum | 6838038221 |
 
-The final layout revision, saved at 15:58 on 4 December 2026 in MATLAB R2026a, is in [MATLAB/weight_app.mlapp](MATLAB/weight_app.mlapp), alongside the [loading schematic](MATLAB/C172S_Loading_Stations.png). Keep both files in the same folder. Open the app in App Designer, click **Run**, and start with **Load POH Example**.
+## Submission files
 
-- [Project report](C172S_Weight_and_Balance_Report.pdf) with the user guide, actual app screenshot, and hand-calculation validation.
-- [Development progress](DEVELOPMENT.md) with the build sequence and validation status.
+| Deliverable | File |
+| --- | --- |
+| Group project report | [Thames_Cessna_172S_Weight_Balance Report.pdf](Thames_Cessna_172S_Weight_Balance%20Report.pdf) |
+| Editable MATLAB app | [weight_app.mlapp](MATLAB/weight_app.mlapp) |
+| Required loading-station image | [C172S_Loading_Stations.png](MATLAB/C172S_Loading_Stations.png) |
+| Development record | [DEVELOPMENT.md](DEVELOPMENT.md) |
 
-This revision aligns and resizes the graph panels and repositions the input controls, loading table and schematic. The calculation callbacks are unchanged. The demonstrated case burns **12 US gal**. Takeoff is **2,550 lb at 44.25 in** and projected landing is **2,478 lb at 44.14 in**, a **0.11 in forward CG shift**.
+**Installer status:** An app installer has yet to be uploaded to this repository. The course requires one installation file and one PDF report per group through MyCourseville. Packaging and installation instructions appear below. MyCourseville submission is tracked outside this repository.
 
-## Original app concept
+The group report linked above includes the named authors, the implemented interface, theory, a user guide, hand calculations and screenshots of validation messages. The earlier [supporting report](C172S_Weight_and_Balance_Report.pdf) is retained as project history.
 
-> **Concept only.** The diagram, CG graph, and displayed values illustrate the proposed app. The plotted point is a published handbook example. The image in this section shows the original mockup. The report includes a screenshot of the implemented app.
+## Purpose and implemented components
 
-Show a blueprint-style Cessna 172S NAV III loading diagram alongside an interactive **normal-category takeoff center-of-gravity (CG) chart**. As the user edits a load, update the loading totals and move the plotted CG point. Moving the same bag from Area A to Area B should shift the point aft at the same total weight.
+The app calculates how passenger, baggage and fuel loading affect the longitudinal center of gravity (CG) of a sample Cessna 172S NAV III aircraft.
 
-![Cessna 172S concept mockup showing loading stations and a handbook sample point on the CG envelope](assets/C172S_Weight_and_Balance.png)
+| Component | What it provides |
+| --- | --- |
+| Six numeric inputs | Front seats, rear seats, baggage A and B in lb; takeoff fuel and fuel burned before landing in US gal. |
+| Calculate button | Recomputes the weights, moments, CG positions and envelope checks. |
+| Load POH Example button | Populates the published sample takeoff loading. The fuel-burn field keeps the value already entered. |
+| Takeoff CG graph | Aircraft weight against CG, with the normal-category envelope, takeoff point and fuel-burn path. |
+| Projected landing CG graph | Landing weight and CG after the entered fuel burn, with a separate envelope check. |
+| Fuel-burn summary graph | CG versus fuel burned and the signed CG shift from takeoff to landing. |
+| Loading table | Basic empty aircraft, individual payload items, total payload, zero fuel, takeoff fuel, takeoff condition, fuel burned, remaining fuel and projected landing. |
+| Loading-station schematic | The datum and reference arms, labeled in inches aft of datum. |
+| Input validation | Actionable alerts for fuel and baggage limits. Invalid entries clear the previous graphs and table. |
 
-*Concept mockup using published handbook data.*
+All six inputs have value-change callbacks in the current source. Press Enter or leave an edited field to commit a change and refresh the results.
 
-## Requirements checklist
+## Run the source in MATLAB
 
-### MATLAB app
+Use **MATLAB R2026a** with App Designer.
 
-- [x] Build the app in MATLAB App Designer with a clear layout, labeled controls, and units.
-- [x] Load the Cessna 172S NAV III sample aircraft's basic empty weight, moment, and station arms from one POH revision.
-- [x] Add inputs for front-seat and rear-seat weights, usable fuel, and baggage in Areas A and B. Include sensible defaults and a **Load Example** button.
-- [x] Calculate and display each load's moment, total takeoff weight, total moment, and loaded CG.
-- [x] Show the aircraft loading schematic and at least one readable plot. For this app, plot takeoff weight against CG with labeled axes, units, a title, and a legend.
-- [x] Update the CG point when the inputs change and identify which limit is exceeded when the loading falls outside the normal-category envelope.
-- [x] Block invalid numeric inputs and enforce fuel and baggage limits. Show the permitted value or range for fuel and baggage errors.
+1. On this repository page, select **Code → Download ZIP**, then extract the ZIP.
+2. Keep `weight_app.mlapp` and `C172S_Loading_Stations.png` together in the extracted `MATLAB` folder.
+3. In MATLAB, browse to that folder in the **Files / Current Folder** panel.
+4. Open `weight_app.mlapp` in App Designer and click **Run**.
+5. Click **Load POH Example**, enter **12** for fuel burned, then click **Calculate**.
 
-### Testing and hand-calculation validation
+The graphs and table populate after a calculation. If the aircraft picture is missing, check that the PNG remains alongside the app.
 
-- [x] Reproduce the POH sample takeoff result of **2,550 lb** and approximately **44.24 in aft of datum**. Document the expected result, app result, and any rounding tolerance.
-- [x] Test a typical load, a point on an envelope boundary, an overweight load, and an aft-CG load.
-- [x] Test missing or invalid inputs and exceeded baggage limits. Confirm the app shows the appropriate message and keeps running.
-- [x] Move the same bag from Area A to Area B and verify that total weight stays constant while CG moves aft.
+## Install and launch a packaged app
 
-### PDF report
+Once the group supplies the packaged installer, install it in MATLAB R2026a.
 
-- [x] Write the **introduction** with the project's purpose and scope.
-- [x] Explain the **theory** with equations, assumptions, symbols, units, and POH references.
-- [x] Write a **user guide** showing how to enter a load and interpret the outputs and graph.
-- [x] Include **validation** comparing actual app outputs against hand calculations.
-- [x] Write the **conclusion** with results and possible improvements. Include all group members' names.
+1. Open MATLAB and select **Apps → Install App**.
+2. Select the packaged `.mltbx` file and follow the installer prompts. Alternatively, double-click the package in MATLAB’s Files panel.
+3. Open the **Apps** tab and click the installed app’s icon.
+4. Use **Load POH Example** and the 12 US gal fuel-burn case below to check the installed copy, including the aircraft image.
 
-### Packaging and submission
+### Create the installer
 
-- [x] Package the app as one **.mlappinstall** file per group and verify it installs and runs in **MATLAB R2026a**.
-- [x] Export one final **PDF report** per group and check that both files open.
-- [x] Submit both files in **MyCourseville by 7 December 2026**.
+1. Open the current `MATLAB/weight_app.mlapp` in App Designer.
+2. Select **Designer → Share → MATLAB App**.
+3. Enter the app details and verify that `C172S_Loading_Stations.png` appears among the required files. Add it if needed.
+4. Click **Package**. MATLAB R2026a places the `.mltbx` and packaging log in the `release` folder beside the app.
+5. Install the package and exercise the sample and invalid-input cases before uploading the installer.
 
-## Calculation and verification
+The assignment brief names **.mlappinstall**. MATLAB R2026a creates **.mltbx** for a new app package. The group should confirm the accepted extension with the instructor before submitting. [MATLAB R2026a packaging and installation documentation](https://www.mathworks.com/help/releases/R2026a/matlab/creating_guis/package-apps-in-app-designer.html)
 
-For each load, calculate moment as weight times arm. Add the basic empty moment and all loading moments, then divide by total weight to find loaded CG. Keep units consistent in pounds, inches, and pound-inches. The POH records moment divided by 1,000 in its sample table.
+## Theory, aircraft data and assumptions
 
-The POH example gives **2,550 lb**, **112,800 lb·in**, and **44.24 in aft of datum** after taxi fuel. Compare app results with the printed example and document any rounding tolerance. Also test an overweight case, an aft-CG case, a boundary point, and invalid baggage inputs.
+The sample basic empty aircraft has a weight of **1,642 lb** and a moment of **62,600 lb·in**. Front and rear seating arms are **37 in** and **73 in**. Baggage A and B arms are **95 in** and **123 in**. Usable fuel has an arm of **48 in** and is modeled at **6 lb/US gal**. Passenger and baggage positions stay fixed during the fuel-burn calculation.
 
-This is a classroom model based on the POH sample aircraft. Use the aircraft's actual records and approved materials for operational weight and balance.
+For each item, `moment = weight × arm`. Aircraft CG is `total moment / total weight`. The zero-fuel condition combines the basic empty aircraft with passengers and baggage. Takeoff adds usable fuel. Landing subtracts the burned fuel and its moment.
 
-The course brief asks for an **.mlappinstall**. MathWorks documents **.mltbx** for new packages from R2025a onward. Confirm the accepted format with the instructor and test installation before submitting. [MathWorks packaging documentation](https://www.mathworks.com/help/matlab/ref/matlab.apputil.package.html)
+The forward limit is **35.0 in** through **1,950 lb**, increasing linearly to **41.0 in** at **2,550 lb**. The aft limit is **47.3 in**. The maximum takeoff and landing weight in this model is **2,550 lb**. The graphs use the handbook envelope’s 1,500 lb lower plotting edge and include boundary points through `inpolygon`.
+
+The report defines the equations, symbols and units in Sections 2–4. This educational model uses the handbook’s sample aircraft and fixed station arms.
+
+## Validation and expected results
+
+Start with **Load POH Example**, then set fuel burned to **12 US gal**.
+
+| Input | Value |
+| --- | --- |
+| Front seats | 340 lb |
+| Rear seats | 310 lb |
+| Baggage A / B | 56 lb / 0 lb |
+| Takeoff usable fuel | 202 / 6 US gal, displayed as about 33.67 |
+| Fuel burned before landing | 12 US gal |
+
+| Quantity | Hand calculation / expected output |
+| --- | --- |
+| Payload | 340 + 310 + 56 = **706 lb** |
+| Zero-fuel weight / moment | **2,348 lb / 103,130 lb·in** |
+| Zero-fuel CG | 103,130 / 2,348 = **43.92 in** |
+| Takeoff weight / moment | **2,550 lb / 112,826 lb·in** |
+| Takeoff CG | 112,826 / 2,550 = **44.25 in**, within the envelope |
+| Burned / remaining fuel | **72 lb / 130 lb** |
+| Landing weight / moment | **2,478 lb / 109,370 lb·in** |
+| Landing CG | 109,370 / 2,478 = **44.14 in**, within the envelope |
+| CG shift | Approximately **−0.11 in**, meaning forward |
+
+Figure 1 and Section 7 of the group report compare these values with actual app outputs. The handbook’s rounded moment table yields **44.24 in** at takeoff; calculation from the individual arms yields **44.25 in** at two decimal places.
+
+The takeoff CG is **44.25 in aft of datum**, about **3.75 in forward of the 48 in fuel arm**. Removing fuel at that arm moves the CG forward in this example.
+
+| Invalid input | Expected response |
+| --- | --- |
+| Negative or nonfinite value | Numeric-input warning and cleared output. |
+| Takeoff fuel above 53 US gal | Takeoff fuel limit warning. |
+| Fuel burned above takeoff fuel | Fuel-burn warning. |
+| Baggage B above 50 lb | Baggage B limit warning. |
+| Combined baggage above 120 lb | Combined baggage limit warning. |
+
+Figures 2 and 3 of the group report show the baggage B and excess-fuel-burn alerts. A valid numeric loading outside the envelope is displayed with **Outside envelope**.
+
+## Course requirements and evidence
+
+| Required component | Evidence |
+| --- | --- |
+| Interactive App Designer application | Six inputs, two buttons and value-change callbacks in the app source. |
+| Correct numerical calculations | Report Sections 3 and 7, equations and hand-calculation comparison. |
+| At least one labeled graphical plot | Three calculated plots with axes, units and titles; envelope plots also have legends. |
+| Input validation and error handling | Checks in the Calculate callback; alert screenshots in the report. |
+| Organized interface with units | Figure 1, the input labels, schematic, output table and graph labels. |
+| Report introduction and scope | Section 1. |
+| Theory, assumptions, symbols and units | Sections 2–4. |
+| User guide | Section 5 and the run/install instructions above. |
+| Validation against hand calculations | Section 7. |
+| Conclusion and possible improvements | Section 8 gives the conclusion. Improvements are described below. |
+| All group members named | Report cover and the member table above. |
+| R2026a-compatible installation file | Upload the packaged installer and verify its installation. |
+| One installer and one PDF in MyCourseville | Complete the course submission by 7 December 2026. |
+
+## Conclusion and potential improvements
+
+The demonstrated run reproduces the hand calculations to the displayed precision and shows the forward CG shift caused by fuel burn. Future improvements could add adjustable seat arms, field-specific negative-input messages, a reset for the fuel-burn field when loading the example, and a compact layout for smaller screens.
+
+## Development and original concept
+
+[Development history](DEVELOPMENT.md) records the feature additions in order. The original [concept mockup](assets/C172S_Weight_and_Balance.png) illustrates the planned layout. The group report’s figures show the implemented app.
 
 ## Reference
 
-[Cessna 172S NAV III Pilot’s Operating Handbook](https://edwardsfss.com/wp-content/uploads/2024/01/Cessna-172-Pilot-Operating-Handbook.pdf#page=190), Sections 2 and 6, Figures 6-3, 6-5, and 6-8.
+Cessna Aircraft Company. *Cessna Model 172S NAV III Pilot’s Operating Handbook*, publication 172SPHAUS-05, Sections 2 and 6, Figures 6-3, 6-5 and 6-8. [View handbook](https://edwardsfss.com/wp-content/uploads/2024/01/Cessna-172-Pilot-Operating-Handbook.pdf#page=190)
